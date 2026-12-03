@@ -2,6 +2,7 @@ CREATE DATABASE Sistema_Bancario;
 
 USE Sistema_Bancario;
 
+-- Creación de tablas para el sistema.
 CREATE TABLE Usuarios (
     ID_U INT AUTO_INCREMENT PRIMARY KEY,
     Nombre VARCHAR(50) NOT NULL,
@@ -43,6 +44,8 @@ CREATE TABLE Movimientos (
     FOREIGN KEY (Cuenta_Destino) REFERENCES Cuentas(ID_Cuenta)
 );
 
+
+-- Implementacion de los campos de las tablas 
 INSERT INTO Codigo_Admin(CODE)
 VALUES ('67'), ('69');
 
@@ -60,6 +63,7 @@ VALUES (1, 1), (2, 2);
 INSERT INTO Movimientos(Cuenta_Origen, Cuenta_Destino, Tipo_Movimiento, Monto)
 VALUES (1, 2, 'Transferencia', 250.00);
 
+-- Inner Join para obtener los movimientos con la información de los usuarios.
 SELECT
     M.ID_M AS Folio,
     UO.Nombre AS Remitente,
@@ -79,8 +83,10 @@ INNER JOIN Usuarios UO
 INNER JOIN Usuarios UD
     ON CD.ID_U = UD.ID_U;
 
-DELETE FROM Movimientos WHERE Saldo = 0;
+-- Ejemplo de la eliminacion de las cuentas de los usaurios que no tienen saldo en ellas.
+DELETE FROM Cuentas WHERE Saldo = 0;
 
+-- Ejemplo de actualizacion de un dato al azar de un usuario.
 UPDATE Usuarios 
 SET Contraseña = 'JulianRoblotsUwU' 
 WHERE ID_U = 1;

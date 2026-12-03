@@ -2,13 +2,14 @@ CREATE DATABASE Sistema_Bancario;
 
 USE Sistema_Bancario;
 
--- 1.Tabla creada para almacenar a cualquier cliente que se registren.
--- 
+--Tabla creada para almacenar a cualquier cliente que se registren.
+
 CREATE TABLE Usuarios(
 	ID_U INT(5) AUTO_INCREMENT PRIMARY KEY,
     Nombre VARCHAR(30),
+    No_Cuenta BIGINT(16) NOT NULL UNIQUE,
     Correo_Electronico VARCHAR(30),
-    Numero_Telefonico INT(10),
+    Numero_Telefonico BIGINT(10),
     Contraseña VARCHAR(20),
     Fecha_Registro DATETIME,
 	Saldo DECIMAL(14, 2) NOT NULL UNIQUE);
@@ -20,47 +21,62 @@ CREATE TABLE Codigo_Admin(
     CODE VARCHAR(10) NOT NULL
 );
 
--- 3.Tabla creada para almacenar a todos los administradores que se registren.
+--Tabla creada para almacenar a todos los administradores que se registren.
 CREATE TABLE Administradores(
 	ID_A INT(5) AUTO_INCREMENT PRIMARY KEY,
     ID_U INT,
 	Nombre VARCHAR(30),
     Correo_Electronico VARCHAR(30),
-    Contraseña VARCHAR(20),
-    Codigo_Admin VARCHAR(6),
-    Numero_Telefonico INT(10),
+    Contraseña BIGINT(20),
+    Codigo_Admin BOOLEAN,
+    Numero_Telefonico BIGINT(10),
 	FOREIGN KEY (ID_U) REFERENCES Usuarios (ID_U));
 
--- 4.Tabla creada para almacenar a todos los registros de cualquier usuario.
+--Tabla creada para almacenar a todos los registros de cualquier usuario.
 CREATE TABLE Registros(
 	ID_R INT(5) AUTO_INCREMENT PRIMARY KEY,
     ID_U INT,
     FOREIGN KEY (ID_U) REFERENCES Usuarios (ID_U));
     
--- 5.Tabla creada para almacenar a todos los movimientos que se lleguen a realizar y mantener o cuidar cualquier anomalia.
+--Tabla creada para almacenar a todos los movimientos que se lleguen a realizar y mantener o cuidar cualquier anomalia.
 CREATE TABLE Movimientos(
 	ID_M INT(5) AUTO_INCREMENT PRIMARY KEY,
     ID_U INT,
     Tipo_Movimiento VARCHAR(20),
     Fecha_Movimiento DATETIME,
-    Saldo_Movimiento INT(10),
+    Saldo_Movimiento BIGINT(10),
     FOREIGN KEY (ID_U) REFERENCES Usuarios (ID_U));
 
--- 6.Implementacion de los codigos de admin.
-
-INSERT INTO ADMINS_CODES(ID_ADMIN_CODE, CODE)
+--Implementacion de los codigos de admin.
+INSERT INTO Codigo_Admin(ID_AC, CODE)
 VALUES (NULL, '67'),(NULL, '69');
 
--- 7.Implementacion de los datos de las tabalas.
+--Implementacion de los datos de las tabalas.
 
-INSERT INTO ADMINS(ID_ADMIN, ID_ADMIN_CODE, NAME, PASSWORD, PHONE)
-VALUES (NULL, 1, 'admin1', '4491234567');
+INSERT INTO Administradores(ID_A, ID_U, Nombre, Correo_Electronico, Contraseña, Codigo_Admin, Numero_Telefonico)
+VALUES (NULL, 1, 'admin1', 'admin1@example.com', '4491234567', TRUE, 4491234567),
+        (NULL, 2, 'admin2', 'admin2@example.com', '4491234568', TRUE, 4491234568);
 
-INSERT INTO CLIENTS(ID_CLIENT, NAME, PASSWORD, PHONE)
-VALUES (NULL, 'pepe','4490987866'),
-		(NULL, 'maria', '4491112233');
+INSERT INTO Usuarios(ID_U, Nombre, No_Cuenta, Correo_Electronico, Numero_Telefonico, Contraseña, Fecha_Registro, Saldo)
+VALUES (NULL, 'chema', 1000000000000001, 'chema@example.com', 4490987866, '4490987866', NOW(), 1000.00),
+        (NULL, 'pedro', 1000000000000002, 'pedro@example.com', 4491112233, '4491112233', NOW(), 1500.00);
 
-INSERT INTO ACCOUNTS(ID_AC, ID_CLIENT, ACCOUNT_NUMBER)
-VALUES (NULL, 1, '1000000000000001'),
-		(NULL, 2, '1000000000000002');
+INSERT INTO Registros(ID_R, ID_U, Fecha_Registro)
+VALUES (1, NULL, NOW()),
+		(2, NULL, NOW());
 
+--Inner's Join que PODRIAN SER usados
+
+SELECT 
+	Usuarios.Nombre AS Cliente,
+	Usuarios.Correo_Electronico AS Correo,
+	Usuarios.No_Cuenta AS Cuenta,
+    Movimientos.Tipo_Movimiento AS Movimiento,
+    Movimientos.Fecha_Movimiento AS Fecha,
+    Movimientos.Saldo_Movimiento AS Saldo,
+    Movimientos.Saldo_Movimiento AS Saldo,
+    Usuarios.Remitente AS Remitente,
+    Usuarios.Destinatario AS Destinatario
+FROM Usuarios
+INNER JOIN Movimientos
+	ON Usuarios.ID_U = Movimientos.ID_U;

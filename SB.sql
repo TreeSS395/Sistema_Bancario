@@ -54,8 +54,8 @@ VALUES (NULL, '67'),(NULL, '69');
 --Implementacion de los datos de las tabalas.
 
 INSERT INTO Administradores(ID_A, ID_U, Nombre, Correo_Electronico, Contraseña, Codigo_Admin, Numero_Telefonico)
-VALUES (NULL, 1, 'admin1', 'admin1@example.com', '4491234567', TRUE, 4491234567),
-        (NULL, 2, 'admin2', 'admin2@example.com', '4491234568', TRUE, 4491234568);
+VALUES (NULL, NULL, 'admin1', 'admin1@example.com', '4491234567', TRUE, 4491234567),
+        (NULL, NULL, 'admin2', 'admin2@example.com', '4491234568', TRUE, 4491234568);
 
 INSERT INTO Usuarios(ID_U, Nombre, No_Cuenta, Correo_Electronico, Numero_Telefonico, Contraseña, Fecha_Registro, Saldo)
 VALUES (NULL, 'chema', 1000000000000001, 'chema@example.com', 4490987866, '4490987866', NOW(), 1000.00),
@@ -68,15 +68,14 @@ VALUES (1, NULL, NOW()),
 --Inner's Join que PODRIAN SER usados
 
 SELECT 
-	Usuarios.Nombre AS Cliente,
-	Usuarios.Correo_Electronico AS Correo,
-	Usuarios.No_Cuenta AS Cuenta,
-    Movimientos.Tipo_Movimiento AS Movimiento,
-    Movimientos.Fecha_Movimiento AS Fecha,
-    Movimientos.Saldo_Movimiento AS Saldo,
-    Movimientos.Saldo_Movimiento AS Saldo,
-    Usuarios.Remitente AS Remitente,
-    Usuarios.Destinatario AS Destinatario
+    M.Tipo_Movimiento AS Folio,
+    CO.Nombre AS Remitente,
+    CD.Nombre AS Destinatario,
+	CO.No_Cuenta AS Cuenta_Origen,
+	CD.No_Cuenta AS Cuenta_Destino,
+    M.Tipo_Movimiento AS Movimiento,
+    M.Fecha_Movimiento AS Fecha,
+    M.Saldo_Movimiento AS Monto
 FROM Usuarios
-INNER JOIN Movimientos
-	ON Usuarios.ID_U = Movimientos.ID_U;
+INNER JOIN Movimientos M
+	ON Usuarios.ID_U = M.ID_U;

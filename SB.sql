@@ -37,7 +37,7 @@ CREATE TABLE Movimientos (
     ID_M INT AUTO_INCREMENT PRIMARY KEY,
     Cuenta_Origen INT NULL,
     Cuenta_Destino INT NULL,
-    Tipo_Movimiento ENUM('Deposito', 'Retiro', 'Transferencia') NOT NULL,
+    Tipo_Movimiento ENUM('Deposito', 'Transferencia') NOT NULL,
     Monto DECIMAL(14,2) NOT NULL,
     Fecha_Movimiento DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (Cuenta_Origen) REFERENCES Cuentas(ID_Cuenta),
